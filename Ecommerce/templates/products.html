@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Products - My Shop{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+<!-- Category Menu -->
+<div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+    <a href="{{ url_for('products', category='all') }}" 
+       class="btn btn-outline-primary px-4 py-2 rounded-pill shadow-sm category-btn">
+       🛍️ All
+    </a>
+    <a href="{{ url_for('products', category='girly') }}" 
+       class="btn btn-outline-danger px-4 py-2 rounded-pill shadow-sm category-btn">
+       💄 Girly
+    </a>
+    <a href="{{ url_for('products', category='paints') }}" 
+       class="btn btn-outline-success px-4 py-2 rounded-pill shadow-sm category-btn">
+       🎨 Paints
+    </a>
+    <a href="{{ url_for('products', category='jewelry') }}" 
+       class="btn btn-outline-warning px-4 py-2 rounded-pill shadow-sm category-btn">
+       💍 Jewelry
+    </a>
+</div>
+
+<style>
+.category-btn {
+    transition: all 0.3s ease-in-out;
+}
+.category-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+}
+</style>
+
+
+<section class="products-section py-5">
+  <div class="container">
+    
+    <div class="row">
+      {% for p in products %}
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card product-card shadow-sm">
+          <div class="product-img-wrapper">
+           <img src="{{ url_for('static', filename='images/' + p.img) }}" 
+     class="card-img-top" alt="{{ p.name }}">
+          </div>
+          <div class="card-body">
+            <h5 class="product-title">{{ p.name }}</h5>
+            <p class="product-price">
+              PKR {{ p.price if p.price is string else "%.2f"|format(p.price) }}
+            </p>
+            <p class="product-desc">{{ p.desc if p.desc is defined else "" }}</p>
+           <a href="{{ url_for('buy_now', product_id=p.id) }}" class="btn btn-primary">Buy Now</a>
+
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

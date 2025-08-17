@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Payment - My Shop{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% block content %}
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card shadow-lg p-4" style="max-width: 600px; width: 100%; border-radius: 15px;">
+        <h2 class="text-center mb-4 text-primary">💳 Secure Payment</h2>
+        <form method="post">
+            <!-- Full Name -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Full Name</label>
+                <input type="text" name="name" class="form-control form-control-lg" placeholder="" required>
+            </div>
+
+            <!-- Address -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Address</label>
+                <textarea name="address" class="form-control form-control-lg" placeholder="" rows="2" required></textarea>
+            </div>
+
+            <!-- Card Number -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Card Number</label>
+                <input type="text" name="card" class="form-control form-control-lg" placeholder="" required>
+            </div>
+
+            <!-- Pay Button -->
+            <button type="submit" class="btn btn-success w-100 btn-lg mt-3 shadow">
+                ✅ Pay Now
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
